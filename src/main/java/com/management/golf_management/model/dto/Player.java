@@ -25,10 +25,10 @@ public class Player {
     @Column(name = "player_id")
     private Integer id;
 
-    @Column(name = "first_name", nullable = false, length = 50)
+    @Column(name = "first_name", nullable = false, length = 32)
     private String firstName;
 
-    @Column(name = "last_name", nullable = false, length = 50)
+    @Column(name = "last_name", nullable = false, length = 32)
     private String lastName;
 
     @Enumerated(EnumType.STRING)
@@ -48,14 +48,14 @@ public class Player {
     private String country;
 
     @Column(name = "handicap", nullable = false, precision = 4, scale = 1)
-    private BigDecimal handicap;
+    private BigDecimal handicap = new BigDecimal("0.0");
 
     @Column(name = "age")
     private Integer age;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "skill_level", nullable = false)
-    private DatabaseEnums.SkillLevel skillLevel;
+    private DatabaseEnums.SkillLevel skillLevel = DatabaseEnums.SkillLevel.BEGINNER;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
