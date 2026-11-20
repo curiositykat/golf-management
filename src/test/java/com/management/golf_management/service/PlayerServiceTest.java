@@ -157,21 +157,21 @@ class PlayerServiceTest {
     void deletePlayer_found_deletesPlayer() {
         Player player = new Player();
         player.setId(1);
-        when(playerRepository.findById(1L)).thenReturn(Optional.of(player));
+        when(playerRepository.findById(1)).thenReturn(Optional.of(player));
 
-        playerService.deletePlayer(1L);
+        playerService.deletePlayer(1);
 
-        verify(playerRepository).findById(1L);
+        verify(playerRepository).findById(1);
         verify(playerRepository).delete(player);
     }
 
     @Test
     void deletePlayer_missing_throwsPlayerNotFound() {
-        when(playerRepository.findById(1L)).thenReturn(Optional.empty());
+        when(playerRepository.findById(1)).thenReturn(Optional.empty());
 
-        assertThrows(PlayerNotFoundException.class, () -> playerService.deletePlayer(1L));
+        assertThrows(PlayerNotFoundException.class, () -> playerService.deletePlayer(1));
 
-        verify(playerRepository).findById(1L);
+        verify(playerRepository).findById(1);
         verify(playerRepository, never()).delete(any());
     }
 

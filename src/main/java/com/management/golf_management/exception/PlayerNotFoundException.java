@@ -7,7 +7,7 @@ public class PlayerNotFoundException extends RuntimeException {
 
     private final String errorCode;
 
-    public PlayerNotFoundException(Long playerId) {
+    public PlayerNotFoundException(Integer playerId) {
         super("Player not found with id: " + playerId);
         this.errorCode = "PLAYER_NOT_FOUND";
     }

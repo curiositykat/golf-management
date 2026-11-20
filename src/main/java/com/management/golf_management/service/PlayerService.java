@@ -47,7 +47,7 @@ public class PlayerService {
         return playerMapper.toRegisterResponse(player);
     }
 
-    public void deletePlayer(Long playerId) {
+    public void deletePlayer(Integer playerId) {
         Player player = playerRepository.findById(playerId)
                 .orElseThrow(() -> new PlayerNotFoundException(playerId));
 

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface PlayerRepository extends JpaRepository<Player, Long> {
+public interface PlayerRepository extends JpaRepository<Player, Integer> {
     boolean existsByEmail(String email);
     boolean existsByPhone(String phone);
     Optional<Player> findByLastNameAndEmail(String lastName, String email);

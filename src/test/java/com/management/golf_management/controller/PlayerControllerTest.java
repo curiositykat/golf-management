@@ -148,7 +148,7 @@ class PlayerControllerTest {
 
     @Test
     void deletePlayer_missing_returnsNotFound() throws Exception {
-        doThrow(new PlayerNotFoundException(1L)).when(playerService).deletePlayer(1L);
+        doThrow(new PlayerNotFoundException(1)).when(playerService).deletePlayer(1);
 
         mockMvc.perform(delete("/golf-management/player/1"))
                 .andExpect(status().isNotFound());

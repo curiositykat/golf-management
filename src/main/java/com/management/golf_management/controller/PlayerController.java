@@ -123,7 +123,7 @@ public class PlayerController extends BaseController {
     })
     public ResponseEntity<Void> deletePlayer(
             @Parameter(description = "Player identifier", example = "1", required = true)
-            @PathVariable Long playerId) {
+            @PathVariable Integer playerId) {
         playerService.deletePlayer(playerId);
         return ResponseEntity.noContent().build();
     }
